@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微軟正黑體時鐘</title>
+    
+    <style>
+        /* CSS 樣式設計 */
+        body {
+            background-color: #000000; /* 純黑背景 */
+            color: #ffffff;            /* 改為純白色，搭配正黑體更具現代感 */
+            /* 設定字體為微軟正黑體，並加入通用無襯線字體作為備案 */
+            font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif; 
+            margin: 0;
+            height: 100vh;             
+            display: flex;
+            flex-direction: column;    
+            justify-content: center;   
+            align-items: center;       
+            overflow: hidden;          
+        }
+
+        #clock-container {
+            text-align: center;
+            line-height: 1;
+        }
+
+        #time {
+            /* 使用 tabular-nums 確保數字等寬，避免秒數跳動時寬度忽大忽小 */
+            font-variant-numeric: tabular-nums; 
+            font-size: 20vw; 
+            font-weight: bold; /* 加粗讓正黑體更清晰 */
+            letter-spacing: 0.02em;
+        }
+
+        #date {
+            font-size: 4vw;  
+            margin-top: 15px;
+            color: #cccccc;  /* 次要資訊使用淺灰色 */
+            font-weight: normal;
+        }
+
+        /* 手機版適配 */
+        @media (max-width: 600px) {
+            #time { font-size: 25vw; }
+            #date { font-size: 6vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock-container">
+        <div id="time">00:00:00</div>
+        <div id="date">LOADING...</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // 1. 處理時間 (24小時制)
+            // getHours() 本身就是回傳 0-23 的數值，直接補0即可
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // 2. 處理日期
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            
+            const weekDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+            const weekDay = weekDays[now.getDay()];
+
+            document.getElementById('date').textContent = `${year}-${month}-${day} ${weekDay}`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
